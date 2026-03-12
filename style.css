@@ -1,0 +1,477 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --primary: #00A15D;
+  --primary-48: rgba(0, 161, 93, 0.48);
+  --secondary: #E3CE00;
+  --text-primary: #212B36;
+  --text-disabled: #919EAB;
+  --input-border: rgba(145, 158, 171, 0.32);
+  --btn-disabled-bg: rgba(145, 158, 171, 0.24);
+  --btn-disabled-text: rgba(145, 158, 171, 0.8);
+  --divider: rgba(145, 158, 171, 0.24);
+  --active: #637381;
+  --card-shadow: 0px 16px 32px -4px rgba(145, 158, 171, 0.16);
+  --card-bg: rgba(255, 255, 255, 0.75);
+}
+
+html {
+  font-family: 'Noto Sans TC', sans-serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  background: #fff;
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+/* ===== Glass Background ===== */
+.glass-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+  background: #fff;
+}
+
+.glass-orb {
+  position: absolute;
+  border-radius: 50%;
+  will-change: transform;
+}
+
+.orb-1 {
+  width: 55vw;
+  height: 55vw;
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle at 50% 50%,
+    rgba(200, 248, 228, 0.8) 0%,
+    rgba(210, 250, 233, 0.65) 25%,
+    rgba(225, 252, 240, 0.35) 45%,
+    rgba(240, 254, 248, 0.1) 65%,
+    transparent 80%);
+}
+
+.orb-2 {
+  width: 48vw;
+  height: 48vw;
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle at 50% 50%,
+    rgba(140, 235, 195, 0.75) 0%,
+    rgba(160, 242, 208, 0.6) 25%,
+    rgba(185, 248, 222, 0.3) 45%,
+    rgba(210, 252, 235, 0.08) 65%,
+    transparent 80%);
+}
+
+.orb-3 {
+  width: 45vw;
+  height: 45vw;
+  top: 0;
+  left: 0;
+  background: radial-gradient(circle at 50% 50%,
+    rgba(255, 235, 80, 0.75) 0%,
+    rgba(255, 240, 120, 0.6) 25%,
+    rgba(255, 246, 165, 0.3) 45%,
+    rgba(255, 250, 205, 0.02) 65%,
+    transparent 80%);
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: 100%;
+  position: relative;
+  z-index: 1;
+}
+
+/* ===== Header ===== */
+.header {
+  display: flex;
+  align-items: center;
+  padding: 10px 120px;
+  background: rgba(255, 255, 255, 0.6);
+  border-bottom: 2px solid var(--primary-48);
+  backdrop-filter: blur(10px);
+  flex-shrink: 0;
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+  text-decoration: none;
+}
+
+.logo-img {
+  height: 44px;
+  width: 186px;
+}
+
+/* ===== Main Content ===== */
+.main {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px 24px;
+  overflow: hidden;
+}
+
+.login-card {
+  display: flex;
+  align-items: center;
+  max-width: 1024px;
+  width: 100%;
+  background: rgba(255, 255, 255, 0.75);
+  border: 2px solid rgba(255, 255, 255, 1);
+  border-radius: 40px;
+  box-shadow:
+    var(--card-shadow),
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.6),
+    inset 0 -1px 0 0 rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  overflow: hidden;
+}
+
+.form-section {
+  flex: 1;
+  padding: 48px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+}
+
+.form-title {
+  font-size: 32px;
+  font-weight: 700;
+  line-height: 48px;
+  color: var(--text-primary);
+}
+
+.form-content {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ===== Login Form ===== */
+.login-form {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.form-fields {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.field-label {
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 24px;
+  color: var(--text-primary);
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+.text-input {
+  width: 100%;
+  height: 56px;
+  border: 2px solid var(--input-border);
+  border-radius: 6px;
+  padding: 0 12px;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 18px;
+  font-weight: 400;
+  line-height: 24px;
+  color: var(--text-primary);
+  background: transparent;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.text-input::placeholder {
+  color: var(--text-disabled);
+}
+
+.text-input:focus {
+  border-color: var(--primary);
+}
+
+.toggle-password {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 40px;
+  height: 40px;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  transition: background 0.2s;
+}
+
+.toggle-password:hover {
+  background: rgba(145, 158, 171, 0.08);
+}
+
+.eye-icon {
+  width: 24px;
+  height: 24px;
+}
+
+/* ===== Buttons ===== */
+.btn-login {
+  width: 100%;
+  height: 40px;
+  border: none;
+  border-radius: 6px;
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+  background: var(--primary);
+  color: #fff;
+}
+
+.btn-login:disabled {
+  background: var(--btn-disabled-bg);
+  color: var(--btn-disabled-text);
+  cursor: not-allowed;
+}
+
+.btn-login:not(:disabled):hover {
+  background: #008a4e;
+}
+
+/* ===== Divider ===== */
+.divider {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.divider-line {
+  flex: 1;
+  height: 1px;
+  background: var(--divider);
+}
+
+.divider-text {
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 22px;
+  color: var(--text-primary);
+}
+
+.btn-edu {
+  width: 100%;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  border: none;
+  border-radius: 6px;
+  background: var(--secondary);
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 24px;
+  color: var(--text-primary);
+  cursor: pointer;
+  transition: filter 0.2s;
+}
+
+.btn-edu:hover {
+  filter: brightness(0.95);
+}
+
+.edu-icon {
+  width: 20px;
+  height: 20px;
+  flex-shrink: 0;
+}
+
+/* ===== Forgot Password ===== */
+.forgot-password-wrapper {
+  display: flex;
+  justify-content: flex-end;
+}
+
+.link-forgot {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-size: 16px;
+  font-weight: 500;
+  line-height: 22px;
+  color: var(--primary);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.link-forgot:hover {
+  opacity: 0.8;
+}
+
+/* ===== Login Actions ===== */
+.login-actions {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+}
+
+.register-hint {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 16px;
+  line-height: 22px;
+}
+
+.register-text {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.link-register {
+  font-family: 'Noto Sans TC', sans-serif;
+  font-weight: 500;
+  color: var(--primary);
+  text-decoration: none;
+  transition: opacity 0.2s;
+}
+
+.link-register:hover {
+  opacity: 0.8;
+}
+
+/* ===== Robot Section ===== */
+.robot-section {
+  display: flex;
+  align-self: stretch;
+  align-items: flex-end;
+  justify-content: center;
+  padding-left: 32px;
+  flex-shrink: 0;
+  pointer-events: none;
+}
+
+.robot-clip {
+  width: 459px;
+  height: 490px;
+  overflow: hidden;
+  flex-shrink: 0;
+}
+
+.robot-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+}
+
+/* ===== Footer ===== */
+.footer {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 16px 100px 12px;
+  background: transparent;
+}
+
+.footer-text {
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 18px;
+  color: var(--text-disabled);
+}
+
+/* ===== Responsive ===== */
+@media (max-width: 1100px) {
+  .header {
+    padding: 16px 40px;
+  }
+
+  .login-card {
+    border-radius: 24px;
+  }
+
+  .robot-clip {
+    width: 320px;
+    height: 400px;
+  }
+
+  .robot-section {
+    padding-left: 16px;
+  }
+}
+
+@media (max-width: 860px) {
+  .header {
+    padding: 16px 24px;
+  }
+
+  .robot-section {
+    display: none;
+  }
+
+  .login-card {
+    max-width: 560px;
+    border-radius: 24px;
+    overflow: hidden;
+  }
+
+  .form-section {
+    padding: 36px;
+  }
+
+  .footer {
+    padding: 20px 24px 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  .form-section {
+    padding: 28px 20px;
+  }
+
+  .form-title {
+    font-size: 28px;
+    line-height: 40px;
+  }
+
+  .login-card {
+    border-radius: 16px;
+  }
+}
